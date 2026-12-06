@@ -13,8 +13,14 @@
                 Last Name: <input type="text" id="lastName" class="form-control form-control-lg" placeholder="Last Name" name="lastName" required/><br>
                 Email: <input type="email" id="email" class="form-control form-control-lg" placeholder="Email" name="email" required/><br>
                 Student Number: <input type="text" id="studentNo" class="form-control form-control-lg" placeholder="B00123456" name="studentNo" required/><br>
+                Course: <select id="courseId" class="form-control form-control-lg" name="courseId">
+                    <option value="">Choose a course</option>
+                    <?php include("courseOptions.php");?>
+                </select><br>
                 <input type="submit" class="form-control form-control-lg" value="Register">
             </form>
+            <br>
+            <a href="viewStudents.php">View registered students</a>
         </div>
     </body>
 </html>

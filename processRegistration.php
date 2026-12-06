@@ -5,8 +5,9 @@ $firstName = mysqli_real_escape_string($conn, $_POST['firstName']);
 $lastName = mysqli_real_escape_string($conn, $_POST['lastName']);
 $email = mysqli_real_escape_string($conn, $_POST['email']);
 $studentNo = mysqli_real_escape_string($conn, $_POST['studentNo']);
+$courseId = $_POST['courseId'];
 
-$sql = "Insert into students(first_name,last_name,email,student_no) values('$firstName','$lastName','$email','$studentNo')";
+$sql = "Insert into students(first_name,last_name,email,student_no,course_id) values('$firstName','$lastName','$email','$studentNo','$courseId')";
 
 // echo $sql;
 ?>
@@ -28,7 +29,8 @@ $sql = "Insert into students(first_name,last_name,email,student_no) values('$fir
 
             mysqli_close($conn);
             ?>
-            <a href="registerStudent.html" class="btn btn-primary">Register another student</a>
+            <a href="registerStudent.php" class="btn btn-primary">Register another student</a>
+            <a href="viewStudents.php" class="btn btn-secondary">View registered students</a>
         </div>
     </body>
 </html>
