@@ -1,0 +1,74 @@
+<?php
+
+include("dbcon.php");
+date_default_timezone_set("Europe/Dublin");
+
+$today = new DateTime("today");
+
+$sql = "select course_id, course_name, start_date from courses order by start_date";
+$result = mysqli_query($conn, $sql);
+
+?>
+<html>
+<head>
+<title>RegisterTU - Courses</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+
+<h2>Courses</h2>
+<p>TU Dublin Blanchardstown</p>
+
+<?php
+if (!$result) {
+    echo "<div class='alert alert-danger'>Could not load courses.</div>";
+} else {
+?>
+
+<table class="table table-striped table-hover">
+  <tr class="table-dark">
+    <th>Course</th>
+    <th>Start date</th>
+    <th>Term starts</th>
+  </tr>
+
+<?php
+    while ($row = mysqli_fetch_assoc($result)) {
+
+        // work out how many days from today until the start date with DateTime diff
+        $start = new DateTime($row['start_date']);
+        $diff = $today->diff($start);
+        $days = $diff->days;
+
+        if ($diff->invert == 1) {
+            $message = "Term has already started";
+        } elseif ($days == 0) {
+            $message = "Term starts today";
+        } elseif ($days == 1) {
+            $message = "1 day until term starts";
+        } else {
+            $message = $days . " days until term starts";
+        }
+
+        echo "<tr>";
+        echo "<td>" . htmlspecialchars($row['course_name']) . "</td>";
+        echo "<td>" . $start->format('d/m/Y') . "</td>";
+        echo "<td>" . $message . "</td>";
+        echo "</tr>";
+    }
+?>
+
+</table>
+
+<?php
+}
+mysqli_close($conn);
+?>
+
+<a href="students.php" class="btn btn-primary">View students</a>
+<a href="registerStudent.html" class="btn btn-secondary">Register a student</a>
+
+</div>
+</body>
+</html>
