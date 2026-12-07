@@ -6,7 +6,7 @@ Team: Callum, Simon, Luke
 
 ## How to run it
 
-1. Open **HeidiSQL**, connect to your local MySQL server and run the newest script in the `sql` folder (currently `createDBV2.sql`).
+1. Open **HeidiSQL**, connect to your local MySQL server and run the newest script in the `sql` folder (currently `createDBV3.sql`).
 2. Check the credentials in `dbcon.php` match your own MySQL (password and port).
 3. In the command prompt, `cd` into this folder and start PHP's web server:
    ``` php -S localhost:8000 ```
@@ -25,6 +25,7 @@ After you modify the files, use the following commands to push your changes.
 | **V1** | Registration form saves a student's name, email and student number into the `students` table using `insert into` | createDBV1.sql |
 | **V2** | Students page lists everyone who has registered using `select` | createDBV1.sql |
 | **V3** | New `courses` table; course dropdown on the form filled from the database; each student is linked to a course with a foreign key | createDBV2.sql |
+| **V4** | Rich registration form: year of study (radio buttons), full-time/part-time (radio buttons), optional modules (checkboxes, saved as a comma-separated list), study hours slider and a required "I agree to the college rules" checkbox; all saved with `insert into` | createDBV3.sql |
 
 ## Files
 

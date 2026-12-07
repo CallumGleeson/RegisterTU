@@ -5,9 +5,27 @@ $firstName = mysqli_real_escape_string($conn, $_POST['firstName']);
 $lastName = mysqli_real_escape_string($conn, $_POST['lastName']);
 $email = mysqli_real_escape_string($conn, $_POST['email']);
 $studentNo = mysqli_real_escape_string($conn, $_POST['studentNo']);
-$courseId = $_POST['courseId'];
+$courseId = mysqli_real_escape_string($conn, $_POST['courseId']);
 
-$sql = "Insert into students(first_name,last_name,email,student_no,course_id) values('$firstName','$lastName','$email','$studentNo','$courseId')";
+// V4: radio buttons and slider
+$yearOfStudy = mysqli_real_escape_string($conn, $_POST['yearOfStudy']);
+$studyMode = mysqli_real_escape_string($conn, $_POST['studyMode']);
+$studyHours = mysqli_real_escape_string($conn, $_POST['studyHours']);
+
+// V4: modules - join the ticked boxes into one string, e.g. "Web Development, Irish Language"
+$modules = "";
+if (isset($_POST['modules'])) {
+    $modules = implode(", ", $_POST['modules']);
+}
+$modules = mysqli_real_escape_string($conn, $modules);
+
+// V4: rules checkbox - 1 if ticked, 0 if not
+$agreedRules = 0;
+if (isset($_POST['agreedRules'])) {
+    $agreedRules = 1;
+}
+
+$sql = "Insert into students(first_name,last_name,email,student_no,year_of_study,study_mode,modules,study_hours,agreed_rules,course_id) values('$firstName','$lastName','$email','$studentNo','$yearOfStudy','$studyMode','$modules','$studyHours','$agreedRules','$courseId')";
 
 // echo $sql;
 ?>
