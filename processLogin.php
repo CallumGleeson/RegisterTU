@@ -1,7 +1,11 @@
 <?php
+// processLogin.php - checks the staff username and password from login.html.
+// Right password: saves the username in the session and opens the students page.
+// Wrong password: shows an error. Added in V6.
 session_start();
 include("dbcon.php");
 
+// username is escaped for the SQL; the password is only checked by password_verify
 $username = mysqli_real_escape_string($conn, $_POST['username']);
 $password = $_POST['password'];
 

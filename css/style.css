@@ -1,4 +1,5 @@
-/* RegisterTU stylesheet - loaded after Bootstrap so these rules win */
+/* style.css - the RegisterTU stylesheet: colours, header bar and layout.
+   Linked on every page, after Bootstrap, so these rules win when they clash. */
 
 /* page background and text */
 body {

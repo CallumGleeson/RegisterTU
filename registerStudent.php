@@ -1,3 +1,5 @@
+<!-- registerStudent.php - the student registration form. Sends everything to processRegistration.php.
+     Added in V1, new fields in V4 (year, mode, modules, hours, rules) and V5 (date of birth). -->
 <html>
     <head>
       <title>RegisterTU - Student Registration</title>
@@ -18,6 +20,7 @@
             <form method="POST" action="processRegistration.php">
                 <h2>Register for 2026/27</h2>
                 <p>TU Dublin Blanchardstown student registration</p>
+                <!-- basic details -->
                 First Name: <input type="text" id="firstName" class="form-control form-control-lg" placeholder="First Name" name="firstName" required/><br>
                 Last Name: <input type="text" id="lastName" class="form-control form-control-lg" placeholder="Last Name" name="lastName" required/><br>
                 Email: <input type="email" id="email" class="form-control form-control-lg" placeholder="Email" name="email" required/><br>

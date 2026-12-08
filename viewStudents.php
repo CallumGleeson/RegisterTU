@@ -1,4 +1,8 @@
-<?php include("checkLogin.php");?>
+<?php
+// viewStudents.php - staff-only page listing every registered student in a table.
+// The rows come from studentList.php. Added in V2, login protection added in V6.
+include("checkLogin.php");
+?>
 <!DOCTYPE html>
 <html>
 <head>

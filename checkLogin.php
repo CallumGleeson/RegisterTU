@@ -1,4 +1,6 @@
 <?php
+// checkLogin.php - included at the top of every staff-only page.
+// Sends you to the login page if you are not logged in (V6) or have been idle for 10 minutes (V7).
 session_start();
 
 // not logged in - go to the login page

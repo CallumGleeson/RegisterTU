@@ -1,10 +1,13 @@
 <?php
+// courses.php - staff-only page listing each course and how many days until term starts.
+// Added in V5, login protection added in V6.
 include("checkLogin.php");
 include("dbcon.php");
 date_default_timezone_set("Europe/Dublin");
 
 $today = new DateTime("today");
 
+// get the courses, soonest start date first
 $sql = "select course_id, course_code, title, start_date from courses order by start_date";
 $result = mysqli_query($conn, $sql);
 

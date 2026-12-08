@@ -1,7 +1,11 @@
 <?php
+// processRegistration.php - receives the registration form, checks the date of birth,
+// and saves the student with insert into. Shows a success or error message.
+// Added in V1, new fields added in V4 and V5.
 include("dbcon.php");
 date_default_timezone_set("Europe/Dublin");
 
+// text fields - escaped so quotes like O'Brien can't break the SQL
 $firstName = mysqli_real_escape_string($conn, $_POST['firstName']);
 $lastName = mysqli_real_escape_string($conn, $_POST['lastName']);
 $email = mysqli_real_escape_string($conn, $_POST['email']);
@@ -31,6 +35,7 @@ if (isset($_POST['agreedRules'])) {
     $agreedRules = 1;
 }
 
+// build the insert with every field
 $sql = "Insert into students(first_name,last_name,email,student_no,dob,year_of_study,study_mode,modules,study_hours,agreed_rules,course_id) values('$firstName','$lastName','$email','$studentNo','$dob','$yearOfStudy','$studyMode','$modules','$studyHours','$agreedRules','$courseId')";
 
 // echo $sql;
@@ -54,6 +59,7 @@ $sql = "Insert into students(first_name,last_name,email,student_no,dob,year_of_s
         <div class="container mt-3">
             <h2>Registration</h2>
             <?php
+            // bad date of birth -> error; otherwise run the insert and show the result
             if (!$validDob) {
               echo "<div class='alert alert-danger'>Please enter a valid date of birth that is not in the future.</div>";
             } elseif (mysqli_query($conn, $sql)) {
