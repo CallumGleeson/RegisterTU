@@ -27,7 +27,7 @@ After you modify the files, use the following commands to push your changes.
 | **V3** | New `courses` table; course dropdown on the form filled from the database; each student is linked to a course with a foreign key | createDBV2.sql |
 | **V4** | Rich registration form: year of study (radio buttons), full-time/part-time (radio buttons), optional modules (checkboxes, saved as a comma-separated list), study hours slider and a required "I agree to the college rules" checkbox; all saved with `insert into` | createDBV3.sql |
 | **V5** | Date of birth on the form; each student's age shown on the students page (PHP `DateTime` `diff`); `start_date` added to courses; `courses.php` shows "X days until term starts" | createDBV4.sql |
-| **V6** | Staff login: a `users` table, a login page and sessions. The students and courses pages can only be seen after logging in, and both have a log out button | createDBV5.sql |
+| **V6** | Staff login: a `users` table (passwords stored with `password_hash()`, checked with `password_verify()`), a login page and sessions. The students and courses pages can only be seen after logging in, and both have a log out button | createDBV5.sql |
 
 ## Files
 

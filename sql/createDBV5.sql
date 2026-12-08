@@ -32,8 +32,8 @@ create table students
 create table users
 (
     user_id     int auto_increment,
-    username    varchar(30),
-    password    varchar(30),
+    username        varchar(30),
+    password_hash   varchar(255),
     primary key(user_id)
 );
 Insert into courses(course_code,title,start_date) values('TU914','Computing','2027-01-18');
@@ -43,4 +43,5 @@ Insert into courses(course_code,title,start_date) values('TU801','Sport Manageme
 Insert into students(first_name,last_name,email,student_no,dob,year_of_study,study_mode,modules,study_hours,agreed_rules,course_id) values('Aoife','Byrne','aoife.byrne@mytudublin.ie','B00123456','2003-04-12',2,'Full-time','Web Development, Data Analytics',25,true,1);
 Insert into students(first_name,last_name,email,student_no,dob,year_of_study,study_mode,modules,study_hours,agreed_rules,course_id) values('Jack','Doyle','jack.doyle@mytudublin.ie','B00234567','2004-09-30',1,'Part-time','',12,true,2);
 
-Insert into users(username,password) values('staff','Staff123');
+-- the password is Staff123, stored as a hash made with PHP's password_hash()
+Insert into users(username,password_hash) values('staff','$2y$10$qpsc/KXQFohcF8KNEVwO5uMnx5I.ACYymXNKRvJKc3tUrUrwd5r1e');

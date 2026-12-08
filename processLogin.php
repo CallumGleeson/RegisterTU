@@ -2,16 +2,18 @@
 session_start();
 include("dbcon.php");
 
-$username = $_POST['username'];
+$username = mysqli_real_escape_string($conn, $_POST['username']);
 $password = $_POST['password'];
 
-$sql = "select * from users where username = '$username' and password = '$password'";
+// find the staff user with this username
+$sql = "select * from users where username = '$username'";
 $result = mysqli_query($conn, $sql);
 $row = mysqli_fetch_assoc($result);
 
 mysqli_close($conn);
 
-if ($row) {
+// password_verify checks the typed password against the stored hash
+if ($row && password_verify($password, $row['password_hash'])) {
     $_SESSION['username'] = $row['username'];
     header("Location: viewStudents.php");
     exit;
