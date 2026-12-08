@@ -5,12 +5,8 @@ $firstName = mysqli_real_escape_string($conn, $_POST['firstName']);
 $lastName = mysqli_real_escape_string($conn, $_POST['lastName']);
 $email = mysqli_real_escape_string($conn, $_POST['email']);
 $studentNo = mysqli_real_escape_string($conn, $_POST['studentNo']);
-$dob = mysqli_real_escape_string($conn, $_POST['dob']);
 
-$dobDate = DateTime::createFromFormat('Y-m-d', $dob);
-$validDob = $dobDate && $dobDate->Format('Y-m-d') === $dob && $dobDate <= new DateTime('today');
-
-$sql = "Insert into students(first_name,last_name,email,student_no,dob) values('$firstName','$lastName','$email','$studentNo', '$dob')";
+$sql = "Insert into students(first_name,last_name,email,student_no) values('$firstName','$lastName','$email','$studentNo')";
 
 // echo $sql;
 ?>
@@ -35,7 +31,6 @@ $sql = "Insert into students(first_name,last_name,email,student_no,dob) values('
             mysqli_close($conn);
             ?>
             <a href="registerStudent.html" class="btn btn-primary">Register another student</a>
-            <a href="students.php" class="btn btn-secondary">View students</a>
         </div>
     </body>
 </html>

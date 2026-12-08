@@ -1,3 +1,3 @@
 <?php
-header("Location: registerStudent.html");
+header("Location: registerStudent.php");
 exit;
