@@ -16,6 +16,7 @@
         <th>Last name</th>
         <th>Email</th>
         <th>Student no.</th>
+        <th>Age</th>
         <th>Course</th>
         <th>Registered at</th>
       </tr>
@@ -23,6 +24,7 @@
     </table>
 
     <a href="registerStudent.php" class="btn btn-primary">Register a student</a>
+    <a href="courses.php" class="btn btn-secondary">View courses</a>
 
   </div>
 </body>

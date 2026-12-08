@@ -5,7 +5,7 @@ date_default_timezone_set("Europe/Dublin");
 
 $today = new DateTime("today");
 
-$sql = "select course_id, course_name, start_date from courses order by start_date";
+$sql = "select course_id, course_code, title, start_date from courses order by start_date";
 $result = mysqli_query($conn, $sql);
 
 ?>
@@ -52,7 +52,7 @@ if (!$result) {
         }
 
         echo "<tr>";
-        echo "<td>" . htmlspecialchars($row['course_name']) . "</td>";
+        echo "<td>" . htmlspecialchars($row['course_code'] . ' ' . $row['title']) . "</td>";
         echo "<td>" . $start->format('d/m/Y') . "</td>";
         echo "<td>" . $message . "</td>";
         echo "</tr>";
@@ -66,8 +66,8 @@ if (!$result) {
 mysqli_close($conn);
 ?>
 
-<a href="students.php" class="btn btn-primary">View students</a>
-<a href="registerStudent.html" class="btn btn-secondary">Register a student</a>
+<a href="viewStudents.php" class="btn btn-primary">View students</a>
+<a href="registerStudent.php" class="btn btn-secondary">Register a student</a>
 
 </div>
 </body>

@@ -12,6 +12,14 @@ while ($row = mysqli_fetch_assoc($result)) {
     $course = $row['course_code'];
     $registered = $row['registered_at'];
 
-    echo "<tr><td>$firstName</td><td>$lastName</td><td>$email</td><td>$studentNo</td><td>$course</td><td>$registered</td></tr>";
+    // V5: work out the age from the date of birth with DateTime diff
+    $age = "";
+    if ($row['dob'] != null) {
+        $dob = new DateTime($row['dob']);
+        $today = new DateTime("today");
+        $age = $dob->diff($today)->y;
+    }
+
+    echo "<tr><td>$firstName</td><td>$lastName</td><td>$email</td><td>$studentNo</td><td>$age</td><td>$course</td><td>$registered</td></tr>";
 }
 ?>

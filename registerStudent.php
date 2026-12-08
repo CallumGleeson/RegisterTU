@@ -13,6 +13,8 @@
                 Last Name: <input type="text" id="lastName" class="form-control form-control-lg" placeholder="Last Name" name="lastName" required/><br>
                 Email: <input type="email" id="email" class="form-control form-control-lg" placeholder="Email" name="email" required/><br>
                 Student Number: <input type="text" id="studentNo" class="form-control form-control-lg" placeholder="B00123456" name="studentNo" required/><br>
+                <!-- V5: date of birth - a date picker -->
+                Date of Birth: <input type="date" id="dob" class="form-control form-control-lg" name="dob" required/><br>
                 Course: <select id="courseId" class="form-control form-control-lg" name="courseId" required>
                     <option value="">Choose a course</option>
                     <?php include("courseOptions.php");?>
@@ -50,7 +52,8 @@
                 <input type="submit" class="form-control form-control-lg" value="Register">
             </form>
             <br>
-            <a href="viewStudents.php">View registered students</a>
+            <a href="viewStudents.php">View registered students</a> |
+            <a href="courses.php">View courses</a>
         </div>
     </body>
 </html>
