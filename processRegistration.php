@@ -1,12 +1,37 @@
 <?php
 include("dbcon.php");
+date_default_timezone_set("Europe/Dublin");
 
 $firstName = mysqli_real_escape_string($conn, $_POST['firstName']);
 $lastName = mysqli_real_escape_string($conn, $_POST['lastName']);
 $email = mysqli_real_escape_string($conn, $_POST['email']);
 $studentNo = mysqli_real_escape_string($conn, $_POST['studentNo']);
+$courseId = mysqli_real_escape_string($conn, $_POST['courseId']);
 
-$sql = "Insert into students(first_name,last_name,email,student_no) values('$firstName','$lastName','$email','$studentNo')";
+// V5: date of birth - check it is a real date (YYYY-MM-DD) and not in the future
+$dob = mysqli_real_escape_string($conn, $_POST['dob']);
+$dobDate = DateTime::createFromFormat('Y-m-d', $dob);
+$validDob = $dobDate && $dobDate->format('Y-m-d') === $dob && $dobDate <= new DateTime('today');
+
+// V4: radio buttons and slider
+$yearOfStudy = mysqli_real_escape_string($conn, $_POST['yearOfStudy']);
+$studyMode = mysqli_real_escape_string($conn, $_POST['studyMode']);
+$studyHours = mysqli_real_escape_string($conn, $_POST['studyHours']);
+
+// V4: modules - join the ticked boxes into one string, e.g. "Web Development, Irish Language"
+$modules = "";
+if (isset($_POST['modules'])) {
+    $modules = implode(", ", $_POST['modules']);
+}
+$modules = mysqli_real_escape_string($conn, $modules);
+
+// V4: rules checkbox - 1 if ticked, 0 if not
+$agreedRules = 0;
+if (isset($_POST['agreedRules'])) {
+    $agreedRules = 1;
+}
+
+$sql = "Insert into students(first_name,last_name,email,student_no,dob,year_of_study,study_mode,modules,study_hours,agreed_rules,course_id) values('$firstName','$lastName','$email','$studentNo','$dob','$yearOfStudy','$studyMode','$modules','$studyHours','$agreedRules','$courseId')";
 
 // echo $sql;
 ?>
@@ -30,7 +55,8 @@ $sql = "Insert into students(first_name,last_name,email,student_no) values('$fir
 
             mysqli_close($conn);
             ?>
-            <a href="registerStudent.html" class="btn btn-primary">Register another student</a>
+            <a href="registerStudent.php" class="btn btn-primary">Register another student</a>
+            <a href="viewStudents.php" class="btn btn-secondary">View registered students</a>
         </div>
     </body>
 </html>
