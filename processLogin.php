@@ -23,8 +23,17 @@ if ($row && password_verify($password, $row['password_hash'])) {
     <head>
       <title>RegisterTU - Staff Login</title>
       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link href="css/style.css" rel="stylesheet">
     </head>
     <body>
+      <!-- header bar with links to every page -->
+      <div class="header">
+        <span class="site-name">RegisterTU</span>
+        <a href="registerStudent.php">Register</a>
+        <a href="viewStudents.php">Students</a>
+        <a href="courses.php">Courses</a>
+        <a href="login.html">Staff login</a>
+      </div>
         <div class="container mt-3">
             <div class="alert alert-danger">Wrong username or password.</div>
             <a href="login.html" class="btn btn-primary">Try again</a>

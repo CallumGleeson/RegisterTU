@@ -39,9 +39,18 @@ $sql = "Insert into students(first_name,last_name,email,student_no,dob,year_of_s
     <head>
       <title>RegisterTU - Registration</title>
       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link href="css/style.css" rel="stylesheet">
       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     </head>
     <body>
+      <!-- header bar with links to every page -->
+      <div class="header">
+        <span class="site-name">RegisterTU</span>
+        <a href="registerStudent.php">Register</a>
+        <a href="viewStudents.php">Students</a>
+        <a href="courses.php">Courses</a>
+        <a href="login.html">Staff login</a>
+      </div>
         <div class="container mt-3">
             <h2>Registration</h2>
             <?php

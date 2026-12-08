@@ -29,6 +29,7 @@ After you modify the files, use the following commands to push your changes.
 | **V5** | Date of birth on the form; each student's age shown on the students page (PHP `DateTime` `diff`); `start_date` added to courses; `courses.php` shows "X days until term starts" | createDBV4.sql |
 | **V6** | Staff login: a `users` table (passwords stored with `password_hash()`, checked with `password_verify()`), a login page and sessions. The students and courses pages can only be seen after logging in, and both have a log out button | createDBV5.sql |
 | **V7** | Staff are logged out automatically after 10 minutes with no activity (the time of each page visit is saved in the session) | createDBV5.sql |
+| **CSS** | `css/style.css`: a blue header bar with links to every page, white content boxes, and matching colours for headings, buttons and tables | – |
 
 ## Files
 
@@ -42,4 +43,5 @@ After you modify the files, use the following commands to push your changes.
 - `logout.php` – ends the session
 - `dbcon.php` – database connection details
 - `index.php` – sends you to the registration form
+- `css/style.css` – the stylesheet (colours, header bar, layout)
 - `sql/` – database scripts, one per version

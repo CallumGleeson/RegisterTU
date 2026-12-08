@@ -1,0 +1,69 @@
+/* RegisterTU stylesheet - loaded after Bootstrap so these rules win */
+
+/* page background and text */
+body {
+    margin: 0;
+    background-color: #f4f6f9;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222222;
+}
+
+/* header bar at the top of every page */
+.header {
+    background-color: #003b5c;   /* dark blue */
+    padding: 15px 20px;
+    display: flex;
+    flex-wrap: wrap;             /* links drop to a new line on small screens */
+    align-items: center;
+    gap: 15px;
+}
+
+.header .site-name {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin-right: auto;          /* pushes the links to the right */
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+}
+
+.header a:hover {
+    text-decoration: underline;
+}
+
+/* white box behind each page's content */
+.container {
+    background-color: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* page headings */
+h2 {
+    color: #003b5c;
+}
+
+/* main buttons in the same blue */
+.btn-primary {
+    background-color: #003b5c;
+    border-color: #003b5c;
+}
+
+/* register and log in buttons */
+input[type="submit"] {
+    background-color: #00a3ad;   /* teal */
+    color: white;
+    border: none;
+}
+
+/* table heading row - !important is needed to beat Bootstrap's own table colour */
+.table-dark th {
+    background-color: #003b5c !important;
+    color: white !important;
+    box-shadow: none !important;
+}

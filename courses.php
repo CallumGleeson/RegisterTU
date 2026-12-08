@@ -13,8 +13,17 @@ $result = mysqli_query($conn, $sql);
 <head>
 <title>RegisterTU - Courses</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
 </head>
 <body>
+  <!-- header bar with links to every page -->
+  <div class="header">
+    <span class="site-name">RegisterTU</span>
+    <a href="registerStudent.php">Register</a>
+    <a href="viewStudents.php">Students</a>
+    <a href="courses.php">Courses</a>
+    <a href="login.html">Staff login</a>
+  </div>
 <div class="container mt-4">
 
 <h2>Courses</h2>
