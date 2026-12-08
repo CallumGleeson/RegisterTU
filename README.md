@@ -6,7 +6,7 @@ Team: Callum, Simon, Luke
 
 ## How to run it
 
-1. Open **HeidiSQL**, connect to your local MySQL server and run the newest script in the `sql` folder (currently `createDBV4.sql`).
+1. Open **HeidiSQL**, connect to your local MySQL server and run the newest script in the `sql` folder (currently `createDBV5.sql`).
 2. Check the credentials in `dbcon.php` match your own MySQL (password and port).
 3. In the command prompt, `cd` into this folder and start PHP's web server:
    ``` php -S localhost:8000 ```
@@ -27,14 +27,18 @@ After you modify the files, use the following commands to push your changes.
 | **V3** | New `courses` table; course dropdown on the form filled from the database; each student is linked to a course with a foreign key | createDBV2.sql |
 | **V4** | Rich registration form: year of study (radio buttons), full-time/part-time (radio buttons), optional modules (checkboxes, saved as a comma-separated list), study hours slider and a required "I agree to the college rules" checkbox; all saved with `insert into` | createDBV3.sql |
 | **V5** | Date of birth on the form; each student's age shown on the students page (PHP `DateTime` `diff`); `start_date` added to courses; `courses.php` shows "X days until term starts" | createDBV4.sql |
+| **V6** | Staff login: a `users` table, a login page and sessions. The students and courses pages can only be seen after logging in, and both have a log out button | createDBV5.sql |
 
 ## Files
 
 - `registerStudent.php` – the registration form
 - `courseOptions.php` – fills the course dropdown from the `courses` table
 - `processRegistration.php` – gets the form values and inserts them into the database
-- `viewStudents.php` / `studentList.php` – page listing all registered students and their ages
-- `courses.php` – lists courses with days until term starts
+- `viewStudents.php` / `studentList.php` – page listing all registered students and their ages (staff only)
+- `courses.php` – lists courses with days until term starts (staff only)
+- `login.html` / `processLogin.php` – staff login form and the code that checks the username and password
+- `checkLogin.php` – sends you to the login page if you are not logged in
+- `logout.php` – ends the session
 - `dbcon.php` – database connection details
 - `index.php` – sends you to the registration form
 - `sql/` – database scripts, one per version

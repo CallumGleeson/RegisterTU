@@ -1,5 +1,5 @@
 <?php
-
+include("checkLogin.php");
 include("dbcon.php");
 date_default_timezone_set("Europe/Dublin");
 
@@ -19,6 +19,7 @@ $result = mysqli_query($conn, $sql);
 
 <h2>Courses</h2>
 <p>TU Dublin Blanchardstown</p>
+<p>Logged in as <?php echo $_SESSION['username'];?></p>
 
 <?php
 if (!$result) {
@@ -68,6 +69,7 @@ mysqli_close($conn);
 
 <a href="viewStudents.php" class="btn btn-primary">View students</a>
 <a href="registerStudent.php" class="btn btn-secondary">Register a student</a>
+<a href="logout.php" class="btn btn-danger">Log out</a>
 
 </div>
 </body>

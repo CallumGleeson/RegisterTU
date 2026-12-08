@@ -1,3 +1,4 @@
+<?php include("checkLogin.php");?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -9,6 +10,7 @@
 
     <h2>Registered students</h2>
     <p>TU Dublin Blanchardstown</p>
+    <p>Logged in as <?php echo $_SESSION['username'];?></p>
 
     <table class="table table-striped table-hover">
       <tr class="table-dark">
@@ -25,6 +27,7 @@
 
     <a href="registerStudent.php" class="btn btn-primary">Register a student</a>
     <a href="courses.php" class="btn btn-secondary">View courses</a>
+    <a href="logout.php" class="btn btn-danger">Log out</a>
 
   </div>
 </body>

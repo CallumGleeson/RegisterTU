@@ -53,7 +53,8 @@
             </form>
             <br>
             <a href="viewStudents.php">View registered students</a> |
-            <a href="courses.php">View courses</a>
+            <a href="courses.php">View courses</a> |
+            <a href="login.html">Staff login</a>
         </div>
     </body>
 </html>
